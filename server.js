@@ -11,6 +11,7 @@ import ffmpeg from 'fluent-ffmpeg';
 import ffmpegStatic from 'ffmpeg-static';
 import { fileURLToPath } from 'url';
 import { execSync } from 'child_process';
+import { parseDuration } from './utils.js';
 
 // --- SDK IMPORTS ---
 import { GoogleGenAI } from '@google/genai';
@@ -938,14 +939,6 @@ async function getWordTimestamps(gcsUri, language = 'auto') {
         }
     }
     return words;
-}
-
-/** Parse protobuf Duration ({seconds, nanos}) → float seconds */
-function parseDuration(d) {
-    if (!d) return 0;
-    const sec = parseInt(d.seconds || '0', 10);
-    const nano = parseInt(d.nanos || '0', 10);
-    return sec + nano / 1e9;
 }
 
 // ─── HF Whisper chunking constants ─────────────────────────────────────
