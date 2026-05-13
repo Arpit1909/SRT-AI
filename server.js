@@ -2046,7 +2046,9 @@ function compactOverlaps(segments, minDurationMs = 300) {
         // Fix: Ensure end > start (minimum duration)
         if (endSec <= startSec) {
             const wordCount = seg.text ? seg.text.trim().split(/\s+/).length : 1;
-            endSec = startSec + Math.max(minDurationMs / 1000, wordCount * 0.3);
+            // Assume ~300ms per word as a fallback
+            endSec = startSec + (wordCount * 0.3);
+            seg.end = formatTimestamp(endSec);
         }
 
         // Fix: If this segment overlaps with next segment's start, trim this segment's end

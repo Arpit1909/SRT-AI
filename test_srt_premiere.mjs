@@ -84,7 +84,8 @@ function compactOverlaps(segments, minDurationMs = 300) {
         let endSec   = parseTimestamp(seg.end);
         if (endSec <= startSec) {
             const wordCount = seg.text ? seg.text.trim().split(/\s+/).length : 1;
-            endSec = startSec + Math.max(minDurationMs / 1000, wordCount * 0.3);
+            endSec = startSec + (wordCount * 0.3);
+            seg.end = formatTimestamp(endSec);
         }
         if (i < sorted.length - 1) {
             const nextStart = parseTimestamp(sorted[i + 1].start);
